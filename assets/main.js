@@ -11,6 +11,12 @@
   const MONTHS = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const nice = (s) => { if (!s) return ''; const [y, m, d] = s.split('-').map(Number); return `${d} ${MONTHS[m - 1]}`; };
 
+  /* Si una foto no carga, se oculta y queda el fondo del recuadro */
+  document.querySelectorAll('.ph img').forEach((im) => {
+    const hide = () => { im.style.display = 'none'; };
+    if (im.complete && !im.naturalWidth) hide(); else im.addEventListener('error', hide);
+  });
+
   /* ===== Links de WhatsApp con mensaje según el botón ===== */
   document.querySelectorAll('[data-wa]').forEach((a) => {
     a.href = wa(a.dataset.wa || 'Hola, quería hacer una consulta sobre Ñikén Hotel & Spa.');
@@ -149,6 +155,46 @@
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }) : null;
   document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+
+  /* ===== Cifras tipo tragamonedas ===== */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const factNums = [...document.querySelectorAll('.fact b')];
+  if (factNums.length && !reduce) {
+    factNums.forEach((b) => {
+      const unit = b.querySelector('i');
+      const digits = (b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.textContent : '').trim();
+      if (!/^\d+$/.test(digits)) return;
+      b.setAttribute('aria-label', digits + (unit ? ' ' + unit.textContent : ''));
+      b.firstChild.remove();
+      const frag = document.createDocumentFragment();
+      [...digits].forEach((d, i) => {
+        const reel = document.createElement('span'); reel.className = 'reel'; reel.setAttribute('aria-hidden', 'true');
+        const sizer = document.createElement('span'); sizer.className = 'sizer'; sizer.textContent = d;
+        const strip = document.createElement('span'); strip.className = 'strip';
+        const seq = []; for (let c = 0; c < 2; c++) for (let n = 0; n < 10; n++) seq.push(n);
+        for (let n = 0; n <= Number(d); n++) seq.push(n);
+        strip.innerHTML = seq.map((n) => `<span>${n}</span>`).join('');
+        strip.dataset.steps = seq.length - 1;
+        strip.dataset.delay = i * 90;
+        reel.append(sizer, strip); frag.append(reel);
+      });
+      b.insertBefore(frag, unit || null);
+    });
+    const spin = (fact) => fact.querySelectorAll('.strip').forEach((st) => {
+      st.style.transition = `transform 1s cubic-bezier(.18,.84,.22,1.02) ${st.dataset.delay}ms`;
+      requestAnimationFrame(() => { st.style.transform = `translate(-50%, -${st.dataset.steps}em)`; });
+    });
+    const factsBox = document.querySelector('.facts');
+    if ('IntersectionObserver' in window) {
+      const fio = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        [...factsBox.querySelectorAll('.fact')].forEach((f, k) => setTimeout(() => spin(f), k * 160));
+        fio.disconnect();
+      }), { threshold: 0.4 });
+      fio.observe(factsBox);
+    } else factNums.forEach((b) => spin(b.parentElement));
+  }
 
   /* ===== Galería ===== */
   const gallery = document.querySelector('.gallery');
