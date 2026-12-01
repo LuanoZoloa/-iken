@@ -166,7 +166,8 @@
       const v = visible(); cur = (i + v.length) % v.length;
       const ph = v[cur].querySelector('.ph');
       stage.innerHTML = '';
-      const big = ph.cloneNode(); big.style.aspectRatio = ''; stage.appendChild(big);
+      const big = ph.cloneNode(true); big.style.aspectRatio = '';
+      const im = big.querySelector('img'); if (im) { im.loading = 'eager'; im.src = im.src.replace(/w_\d+,h_\d+/, 'w_1800,h_1200'); } stage.appendChild(big);
       cap.textContent = ph.dataset.label;
     };
     items.forEach((it) => it.addEventListener('click', () => { show(visible().indexOf(it)); lb.showModal(); }));

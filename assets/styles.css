@@ -1,6 +1,6 @@
 /*
 VOICE: calma de hotel junto al mar; lujo sereno por aire, fotos grandes y tipografía cuidada.
-IDEA: una revista de viaje de Necochea — entre el mar y el bosque del Parque Lillo.
+IDEA: una revista de viaje de Necochea — entre el mar y el Parque Lillo.
 PICTURE: fotografía a sangre (hoy espacios marcados para las fotos reales).
 COLOUR and TYPE: blanco, arena, verde pino y bronce de marca; Tenor Sans para la marca, Cormorant Garamond en títulos, DM Sans en textos; acentos solo por color.
 LAYOUT: hero a pantalla completa, barra de reserva horizontal apoyada en su borde, bloques editoriales, footer arena.
@@ -40,6 +40,9 @@ h3{font-size:clamp(26px,2.6vw,34px)}
 .statement{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);line-height:1.18;color:var(--pine);max-width:22ch;margin:0 auto;text-wrap:balance}
 p{margin:0 0 1em}
 .muted{color:var(--muted)}
+.band--air{padding:clamp(110px,14vw,200px) 0}
+.statement--sans{font-family:var(--brand);font-weight:400;color:#A88F63;font-size:clamp(30px,3.8vw,50px);line-height:1.18;letter-spacing:-.005em;max-width:24ch}
+.brand-type{font-family:var(--brand);font-weight:400;letter-spacing:-.005em}
 
 /* Botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:500;letter-spacing:.02em;text-decoration:none;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
@@ -61,6 +64,8 @@ p{margin:0 0 1em}
 .ph::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 10%,rgba(255,255,255,.25),transparent 60%)}
 .ph::after{content:attr(data-label);position:absolute;left:18px;bottom:16px;right:18px;font-size:12.5px;letter-spacing:.04em;color:rgba(255,255,255,.92);padding-left:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M4 8h3l2-3h6l2 3h3v11H4z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") left center/15px no-repeat}
 .ph--bleed{border-radius:0}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph.has-img::before,.ph.has-img::after{display:none}
 
 /* Header */
 .site-header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s var(--ease),box-shadow .35s var(--ease),color .35s}
@@ -164,11 +169,12 @@ dialog.book-dialog::backdrop{background:rgba(16,28,21,.55);backdrop-filter:blur(
 .book-dialog .pop{width:100%}
 
 /* Intro */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.fact{padding:30px 16px;text-align:center}
-.fact+.fact{border-left:1px solid var(--line)}
-.fact b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(38px,4vw,52px);color:var(--pine);line-height:1}
-.fact span{font-size:14.5px;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(64px,8vw,110px)}
+.fact{padding:8px 12px;text-align:center;position:relative}
+.fact+.fact::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--line)}
+.fact b{display:inline-flex;align-items:flex-start;font-family:var(--brand);font-weight:400;font-style:normal;font-size:clamp(58px,7.2vw,108px);line-height:.9;letter-spacing:-.04em;color:var(--pine);font-variant-numeric:lining-nums;margin-bottom:18px}
+.fact b i{font-style:normal;font-size:.28em;letter-spacing:.02em;color:var(--bronze);margin:.35em 0 0 .18em;line-height:1}
+.fact span{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.5}
 
 /* Tabs para explorar */
 .tabs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:40px 0 44px;border-bottom:1px solid var(--line)}
@@ -397,9 +403,8 @@ form.form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
   .panel,.split,.split--rev,.location,.promo,.room,.offer,.contact{grid-template-columns:1fr}
   .split--rev .split-media,.room--rev .room-media{order:0}
   .bleed-left .ph,.bleed-right .ph{margin:0;border-radius:var(--r)}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fact:nth-child(3){border-left:0}
-  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}
+  .fact:nth-child(3)::before{display:none}
   .reviews,.notes,.spaces{grid-template-columns:1fr}
   .amen{grid-template-columns:1fr 1fr}
   .promo .ph,.offer .ph{min-height:260px}
